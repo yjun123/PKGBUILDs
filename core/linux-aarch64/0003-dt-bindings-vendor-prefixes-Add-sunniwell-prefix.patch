@@ -1,0 +1,30 @@
+From dfb9d430dae6355be34a77ff735c32f5e6de4a44 Mon Sep 17 00:00:00 2001
+From: Jun Yan <jerrysteve1101@gmail.com>
+Date: Wed, 23 Sep 2026 23:49:11 +0800
+Subject: [PATCH 03/32] dt-bindings: vendor-prefixes: Add sunniwell prefix
+
+Add vendor prefix for Sunniwell Co., Ltd. (Beijing Zhaoge Digital
+Technology Co., Ltd.), a designer and manufacturer of smart set-top
+boxes and other terminal products.
+
+Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
+---
+ Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+index 9bee5cec0b8a..2b9a685d02f0 100644
+--- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
++++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+@@ -1666,6 +1666,8 @@ patternProperties:
+     description: Shenzhen Sunchip Technology Co., Ltd
+   "^sundance,.*":
+     description: Sundance DSP Inc.
++  "^sunniwell,.*":
++    description: Sunniwell Co., Ltd.
+   "^sunplus,.*":
+     description: Sunplus Technology Co., Ltd.
+   "^SUNW,.*":
+-- 
+2.56.1
+

@@ -1,0 +1,39 @@
+From 38e4d30ea9131750ed12e260a6e8856dec51c408 Mon Sep 17 00:00:00 2001
+From: Damon Ding <damon.ding@rock-chips.com>
+Date: Sat, 14 Nov 2026 16:33:39 +0800
+Subject: [PATCH 13/31] MAINTAINERS: Add entry for Rockchip eDP phy
+
+Add a MAINTAINERS entry for the Rockchip eDP Transmitter PHY driver,
+covering "rockchip,rk3568-edp-phy" and "rockchip,rk3568-edp-phy-grf"
+DT binding schemas and the PHY driver file.
+
+Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+Link: https://patch.msgid.link/20261114083339.600986-5-damon.ding@rock-chips.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
+---
+ MAINTAINERS | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 782389bd5cd3..b735c2872f54 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -23695,6 +23695,15 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/crypto/rockchip,rk3288-crypto.yaml
+ F:	drivers/crypto/rockchip/
+ 
++ROCKCHIP EDP TRANSMITTER PHY DRIVER
++M:	Damon Ding <damon.ding@rock-chips.com>
++M:	Heiko Stuebner <heiko@sntech.de>
++L:	linux-rockchip@lists.infradead.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/phy/rockchip,rk3568-edp-phy.yaml
++F:	Documentation/devicetree/bindings/soc/rockchip/rockchip,rk3568-edp-phy-grf.yaml
++F:	drivers/phy/rockchip/phy-rockchip-naneng-edp.c
++
+ ROCKCHIP I2S TDM DRIVER
+ M:	Nicolas Frattaroli <frattaroli.nicolas@gmail.com>
+ L:	linux-rockchip@lists.infradead.org
+-- 
+2.56.1
+

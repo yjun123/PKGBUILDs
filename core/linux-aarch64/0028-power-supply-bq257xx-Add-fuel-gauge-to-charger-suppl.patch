@@ -1,0 +1,41 @@
+From 4a27153e0e1e5233d5dfff4662ad8c78ed24dabe Mon Sep 17 00:00:00 2001
+From: Jun Yan <jerrysteve1101@gmail.com>
+Date: Fri, 23 Oct 2026 00:00:35 +0800
+Subject: [PATCH 28/31] power: supply: bq257xx: Add fuel gauge to charger
+ supplied_to
+
+List the fuel gauge in the charger's supplied_to so the helper is
+notified when the adapter state changes.
+
+Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
+---
+ drivers/power/supply/bq257xx_charger.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/power/supply/bq257xx_charger.c b/drivers/power/supply/bq257xx_charger.c
+index e3c1161f89b4..53ab1c23b27d 100644
+--- a/drivers/power/supply/bq257xx_charger.c
++++ b/drivers/power/supply/bq257xx_charger.c
+@@ -1155,6 +1155,10 @@ static irqreturn_t bq257xx_irq_handler_thread(int irq, void *private)
+ 	return IRQ_HANDLED;
+ }
+ 
++static char *bq257xx_supplied_to[] = {
++	"bq257xx-fuel-gauge",
++};
++
+ static const struct power_supply_desc bq257xx_power_supply_desc = {
+ 	.name = "bq257xx-charger",
+ 	.type = POWER_SUPPLY_TYPE_USB,
+@@ -1313,6 +1317,8 @@ static int bq257xx_charger_probe(struct platform_device *pdev)
+ 
+ 	psy_cfg.drv_data = pdata;
+ 	psy_cfg.fwnode = dev_fwnode(dev);
++	psy_cfg.supplied_to = bq257xx_supplied_to;
++	psy_cfg.num_supplicants = ARRAY_SIZE(bq257xx_supplied_to);
+ 
+ 	pdata->charger = devm_power_supply_register(dev,
+ 						    &bq257xx_power_supply_desc,
+-- 
+2.56.1
+

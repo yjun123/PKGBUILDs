@@ -23,6 +23,38 @@ source=("https://www.kernel.org/pub/linux/kernel/v7.x/${_srcname}.tar.xz"
         '0004-serial-amba-pl011-add-arm-pl011-axi-binding-for-RP1.patch'
         '0005-arm64-dts-rpi5-add-RP1-UART0-GPIO14-15-console.patch'
         '0006-arm64-dts-rockchip-odroid-m2-fix-ethernet-tx-delays.patch'
+	'0001-mmc-pwrseq_simple-fix-probe-failure-when-CONFIG_RESE.patch'
+	'0002-mmc-sdhci-of-dwcmshc-downgrade-HS200-HS400-clock-red.patch'
+	'0003-dt-bindings-vendor-prefixes-Add-sunniwell-prefix.patch'
+	'0004-dt-bindings-arm-rockchip-Add-Sunniwell-Z96A-Type-C-c.patch'
+	'0005-arm64-dts-rockchip-Add-Sunniwell-Z96A-Type-C.patch'
+	'0006-dt-bindings-sound-add-Everest-ES7202.patch'
+	'0007-ASoC-codecs-add-support-for-Everest-ES7202-PDM-ADC.patch'
+	'0008-arm64-dts-rockchip-rk3568-sunniwell-z96a-pd-add-ES72.patch'
+	'0009-dt-bindings-display-rockchip-analogix-dp-Add-support.patch'
+	'0010-drm-bridge-analogix_dp-Add-support-for-RK3568.patch'
+	'0011-drm-rockchip-analogix_dp-Add-support-for-RK3568.patch'
+	'0012-dt-bindings-phy-Add-rockchip-rk3568-edp-phy.patch'
+	'0013-phy-rockchip-Add-support-for-Naneng-eDP-phy.patch'
+	'0014-MAINTAINERS-Add-entry-for-Rockchip-eDP-phy.patch'
+	'0015-arm64-dts-rockchip-Add-rk356x-eDP-controller-and-phy.patch'
+	'0016-drm-panel-edp-Add-BOE-NV140FHD-N43-panel.patch'
+	'0017-arm64-dts-rockchip-rk3568-sunniwell-z96a-pd-enable-e.patch'
+	'0018-dt-bindings-mfd-bq25703a-fix-input-current-limit-def.patch'
+	'0019-dt-bindings-vendor-prefixes-Add-Southchip-prefix.patch'
+	'0020-dt-bindings-mfd-bq25703a-Add-Southchip-SC8886-SC8886.patch'
+	'0021-mfd-bq257xx-Add-SC8886-SC8886S-register-and-type-def.patch'
+	'0022-power-supply-bq257xx-Add-SC8886-SC8886S-support.patch'
+	'0023-regulator-bq257xx-Add-SC8886-SC8886S-OTG-voltage-ran.patch'
+	'0024-mfd-bq257xx-Add-support-for-Southchip-SC8886-SC8886S.patch'
+	'0025-power-supply-bq257xx-Add-platform-device-ID-table.patch'
+	'0026-regulator-bq257xx-Add-platform-device-ID-table.patch'
+	'0027-power-supply-bq257xx-Add-fuel-gauge-driver.patch'
+	'0028-mfd-bq257xx-Register-fuel-gauge-cell.patch'
+	'0029-power-supply-bq257xx-Add-fuel-gauge-to-charger-suppl.patch'
+	'0030-power-supply-bq257xx-Support-DC-input.patch'
+	'0031-dt-bindings-mfd-bq25703a-Document-the-DC-input-mode.patch'
+	'0032-arm64-dts-rockchip-rk3568-sunniwell-z96a-pd-add-batt.patch'
         'config'
         'generate_chromebook_its.sh'
         'kernel.keyblock'
@@ -36,6 +68,38 @@ md5sums=('b38587333374ecce1141b9b5886c4fcf'
          'a9bcf91cab44e1193240a43189a9313f'
          '24c403d3738a418a67b8c0e7659380aa'
          'c3541a04bb23d2c090eca321c5ffb64d'
+         'f04642815771104700eab8ffe354e683'
+         '363371d6c289a14011890a9d81ae5f33'
+         '8104471846913685190f19da78daf102'
+         '739bedcdf5e5f5206f6e9f22b31af3e1'
+         'd86a3ce668753ea5642ab4fb0a95b6c1'
+         '4fc311a1ed3914e148f2707c20f384a5'
+         '13c8c074ab9f82c450f85c085d7cbe35'
+         'd499a43aad5726591067a7bbefc59cfe'
+         '4de5ff036a9f30e522decda9f5a9f4e9'
+         'affac3c01fb6e2f92bb9f1c1a0d324b8'
+         '592dd5a798329395fd0858237e9a9108'
+         'b06b5683243ea113e3733c1182110a15'
+         'f26f0f30e22a5ef7095f9a8187cfb0ba'
+         '84d7b03a4ca5985c7ed6366aa73ac6da'
+         '6aa46f20da42f3d370d23d90fdb00df9'
+         '244ecc80aadbe37e6f4ce256f5e93650'
+         'bfb41d61cd53fde8be683d0cf3334e1d'
+         '5756f68cbce9addc85412dd9d6503cf3'
+         '5f340832f46bd49184c117729dd6c4ad'
+         '3111d250f71df4044d4da6da30a09026'
+         '78c12786a7520769f14a890ef59a3ae0'
+         '156a5bff82f12d5635a88c6181041ec2'
+         '6a8e09e86332ab248288114d3be45fa7'
+         '549bbc47e34dfe1450a5db2c41bef0ba'
+         '6c51e20d49b65655ca330269259f7ea9'
+         '322386f0a3fcb81713017f34ba89b113'
+         '494f1083dc904b5c9c26ac6897b7f903'
+         '2107b60a0782f3bd13cb4627ed0d120e'
+         'c114e5f21ab03eb45ff6cd8846ee3045'
+         '23ba2fe304700aff8902e135b7104cb8'
+         '9ccc022ae24c43dc44d59d5ce4effd80'
+         '59a33cb06ad5268615ac724ec8c229c6'
          'b123c5fc20f047459c27f48be580ad8b'
          '7c97cf141750ad810235b1ad06eb9f75'
          '61c5ff73c136ed07a7aadbf58db3d96a'
@@ -61,6 +125,40 @@ prepare() {
   patch -Np1 -i ../0004-serial-amba-pl011-add-arm-pl011-axi-binding-for-RP1.patch
   patch -Np1 -i ../0005-arm64-dts-rpi5-add-RP1-UART0-GPIO14-15-console.patch
   patch -Np1 -i ../0006-arm64-dts-rockchip-odroid-m2-fix-ethernet-tx-delays.patch
+
+  # Z96A Type-C patches
+  patch -Np1 -i ../0001-mmc-pwrseq_simple-fix-probe-failure-when-CONFIG_RESE.patch
+  patch -Np1 -i ../0002-mmc-sdhci-of-dwcmshc-downgrade-HS200-HS400-clock-red.patch
+  patch -Np1 -i ../0003-dt-bindings-vendor-prefixes-Add-sunniwell-prefix.patch
+  patch -Np1 -i ../0004-dt-bindings-arm-rockchip-Add-Sunniwell-Z96A-Type-C-c.patch
+  patch -Np1 -i ../0005-arm64-dts-rockchip-Add-Sunniwell-Z96A-Type-C.patch
+  patch -Np1 -i ../0006-dt-bindings-sound-add-Everest-ES7202.patch
+  patch -Np1 -i ../0007-ASoC-codecs-add-support-for-Everest-ES7202-PDM-ADC.patch
+  patch -Np1 -i ../0008-arm64-dts-rockchip-rk3568-sunniwell-z96a-pd-add-ES72.patch
+  patch -Np1 -i ../0009-dt-bindings-display-rockchip-analogix-dp-Add-support.patch
+  patch -Np1 -i ../0010-drm-bridge-analogix_dp-Add-support-for-RK3568.patch
+  patch -Np1 -i ../0011-drm-rockchip-analogix_dp-Add-support-for-RK3568.patch
+  patch -Np1 -i ../0012-dt-bindings-phy-Add-rockchip-rk3568-edp-phy.patch
+  patch -Np1 -i ../0013-phy-rockchip-Add-support-for-Naneng-eDP-phy.patch
+  patch -Np1 -i ../0014-MAINTAINERS-Add-entry-for-Rockchip-eDP-phy.patch
+  patch -Np1 -i ../0015-arm64-dts-rockchip-Add-rk356x-eDP-controller-and-phy.patch
+  patch -Np1 -i ../0016-drm-panel-edp-Add-BOE-NV140FHD-N43-panel.patch
+  patch -Np1 -i ../0017-arm64-dts-rockchip-rk3568-sunniwell-z96a-pd-enable-e.patch
+  patch -Np1 -i ../0018-dt-bindings-mfd-bq25703a-fix-input-current-limit-def.patch
+  patch -Np1 -i ../0019-dt-bindings-vendor-prefixes-Add-Southchip-prefix.patch
+  patch -Np1 -i ../0020-dt-bindings-mfd-bq25703a-Add-Southchip-SC8886-SC8886.patch
+  patch -Np1 -i ../0021-mfd-bq257xx-Add-SC8886-SC8886S-register-and-type-def.patch
+  patch -Np1 -i ../0022-power-supply-bq257xx-Add-SC8886-SC8886S-support.patch
+  patch -Np1 -i ../0023-regulator-bq257xx-Add-SC8886-SC8886S-OTG-voltage-ran.patch
+  patch -Np1 -i ../0024-mfd-bq257xx-Add-support-for-Southchip-SC8886-SC8886S.patch
+  patch -Np1 -i ../0025-power-supply-bq257xx-Add-platform-device-ID-table.patch
+  patch -Np1 -i ../0026-regulator-bq257xx-Add-platform-device-ID-table.patch
+  patch -Np1 -i ../0027-power-supply-bq257xx-Add-fuel-gauge-driver.patch
+  patch -Np1 -i ../0028-mfd-bq257xx-Register-fuel-gauge-cell.patch
+  patch -Np1 -i ../0029-power-supply-bq257xx-Add-fuel-gauge-to-charger-suppl.patch
+  patch -Np1 -i ../0030-power-supply-bq257xx-Support-DC-input.patch
+  patch -Np1 -i ../0031-dt-bindings-mfd-bq25703a-Document-the-DC-input-mode.patch
+  patch -Np1 -i ../0032-arm64-dts-rockchip-rk3568-sunniwell-z96a-pd-add-batt.patch
 
   cat "${srcdir}/config" > ./.config
 }

@@ -1,0 +1,36 @@
+From a3298c44d7830cefa85647f2024db93adfb22ca4 Mon Sep 17 00:00:00 2001
+From: Jun Yan <jerrysteve1101@gmail.com>
+Date: Sat, 14 Nov 2026 21:57:31 +0800
+Subject: [PATCH 31/32] dt-bindings: mfd: bq25703a: Document the DC input mode
+
+The charger input may come from a USB-C/PD port controller or from a plain
+DC adapter. Document how the power-supplies property selects between the
+USB and the mains input mode, and that the input current limit without a
+supplier comes from input-current-limit-microamp.
+
+Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
+---
+ Documentation/devicetree/bindings/mfd/ti,bq25703a.yaml | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/mfd/ti,bq25703a.yaml b/Documentation/devicetree/bindings/mfd/ti,bq25703a.yaml
+index 064f270bfa08..5dcb3c2198d0 100644
+--- a/Documentation/devicetree/bindings/mfd/ti,bq25703a.yaml
++++ b/Documentation/devicetree/bindings/mfd/ti,bq25703a.yaml
+@@ -9,6 +9,13 @@ title: BQ257xx Charger Manager/Buck/Boost Converter
+ maintainers:
+   - Chris Morgan <macromorgan@hotmail.com>
+ 
++description: |
++  The charger input can be a USB-C/PD port or a plain DC adapter. When the
++  power-supplies property references a USB-C port controller, the charger
++  is exposed as a USB power supply and the negotiated USB current limit is
++  used. Without a supplier the charger is exposed as a mains supply and
++  the input current limit comes from input-current-limit-microamp.
++
+ properties:
+   compatible:
+     enum:
+-- 
+2.56.1
+

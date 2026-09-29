@@ -1,0 +1,31 @@
+From 106ebf34a8eeaca4ca6186fb6cbb1753136e15c4 Mon Sep 17 00:00:00 2001
+From: Jun Yan <jerrysteve1101@gmail.com>
+Date: Thu, 22 Oct 2026 23:34:32 +0800
+Subject: [PATCH 17/31] dt-bindings: mfd: bq25703a: fix input current limit
+ default
+
+The driver defaults the input current limit to 3.3 A when
+input-current-limit-microamp is absent (BQ25703_IINDPM_DEFAULT_UA), but
+the binding documents 3.25 A. Align the binding with the driver.
+
+Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
+---
+ Documentation/devicetree/bindings/mfd/ti,bq25703a.yaml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/Documentation/devicetree/bindings/mfd/ti,bq25703a.yaml b/Documentation/devicetree/bindings/mfd/ti,bq25703a.yaml
+index cdce83f05804..6d32d72e0f87 100644
+--- a/Documentation/devicetree/bindings/mfd/ti,bq25703a.yaml
++++ b/Documentation/devicetree/bindings/mfd/ti,bq25703a.yaml
+@@ -83,7 +83,7 @@ allOf:
+         input-current-limit-microamp:
+           minimum: 50000
+           maximum: 6400000
+-          default: 3250000
++          default: 3300000
+         regulators:
+           properties:
+             vbus:
+-- 
+2.56.1
+

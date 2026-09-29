@@ -1,0 +1,44 @@
+From 3224d2f02a50134581767c9c1cf6bb97c9e7d815 Mon Sep 17 00:00:00 2001
+From: Jun Yan <jerrysteve1101@gmail.com>
+Date: Thu, 22 Oct 2026 21:56:52 +0800
+Subject: [PATCH 24/31] power: supply: bq257xx: Add platform device ID table
+
+The bq257xx MFD core registers the charger sub-device as a platform
+device using MFD_CELL_NAME(), so udev reports a "platform:<name>"
+modalias. Add a platform_device_id table with MODULE_DEVICE_TABLE() so
+the driver is auto-loaded when the parent MFD device probes.
+
+Fixes: 1cc017b7f9c7 ("power: supply: bq257xx: Add support for BQ257XX charger")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
+---
+ drivers/power/supply/bq257xx_charger.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/power/supply/bq257xx_charger.c b/drivers/power/supply/bq257xx_charger.c
+index 5f84eff3e5ab..e3c1161f89b4 100644
+--- a/drivers/power/supply/bq257xx_charger.c
++++ b/drivers/power/supply/bq257xx_charger.c
+@@ -1357,12 +1357,19 @@ static void bq257xx_charger_shutdown(struct platform_device *pdev)
+ 	pdata->chip->bq257xx_hw_shutdown(pdata);
+ }
+ 
++static const struct platform_device_id bq257xx_chg_id[] = {
++	{ .name = "bq257xx-charger" },
++	{ }
++};
++MODULE_DEVICE_TABLE(platform, bq257xx_chg_id);
++
+ static struct platform_driver bq257xx_chg_driver = {
+ 	.driver = {
+ 		.name = "bq257xx-charger",
+ 	},
+ 	.probe = bq257xx_charger_probe,
+ 	.shutdown = bq257xx_charger_shutdown,
++	.id_table = bq257xx_chg_id,
+ };
+ module_platform_driver(bq257xx_chg_driver);
+ 
+-- 
+2.56.1
+

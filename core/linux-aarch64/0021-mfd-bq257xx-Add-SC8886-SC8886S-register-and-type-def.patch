@@ -1,0 +1,70 @@
+From 2ce86d8c781725ad3a9f6108f3fb79bc3204f986 Mon Sep 17 00:00:00 2001
+From: Jun Yan <jerrysteve1101@gmail.com>
+Date: Thu, 22 Oct 2026 21:56:49 +0800
+Subject: [PATCH 21/32] mfd: bq257xx: Add SC8886/SC8886S register and type
+ definitions
+
+The SC8886 and SC8886S share the TI BQ25703A register map. Add their
+device types and the register field definitions shared by the MFD core,
+charger and regulator drivers: the 12-bit charge and OTG voltage DACs,
+the OTG range-select bit, and the manufacturer/device ID values.
+
+The two parts differ in their manufacturer ID and OTG voltage ranges:
+the SC8886 reaches 20.80 V in its high range, the SC8886S 24.00 V.
+Define the common DAC mapping once and the range limits per part.
+
+Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
+---
+ include/linux/mfd/bq257xx.h | 33 +++++++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+
+diff --git a/include/linux/mfd/bq257xx.h b/include/linux/mfd/bq257xx.h
+index 379ef4ee8291..ff61897add38 100644
+--- a/include/linux/mfd/bq257xx.h
++++ b/include/linux/mfd/bq257xx.h
+@@ -518,9 +518,42 @@
+ #define BQ25792_REG48_PN_MASK			GENMASK(5, 3)
+ #define BQ25792_REG48_DEV_REV_MASK		GENMASK(2, 0)
+ 
++/* SC8886/SC8886S OTG Voltage Control */
++#define SC8886_OTG_VOLT_MASK			GENMASK(13, 2)
++#define SC8886_OTG_VOLT_STEP_UV			8000
++#define SC8886_OTG_VOLT_MIN_UV			3000000
++#define SC8886_OTG_VOLT_OFFSET_UV		1280000
++
++/* SC8886/SC8886S OTG Voltage Low Range Select */
++#define SC8886_OTG_RANGE_LOW			BIT(2)
++
++/* SC8886/SC8886S Charger Voltage Control */
++#define SC8886_MAX_CHARGE_VOLT_MASK		GENMASK(14, 3)
++#define SC8886_VBATREG_STEP_UV			8000
++
++/* SC8886/SC8886S ID Information */
++/* The datasheet lists a default of 0x00, but hardware reports 0x01 */
++#define SC8886_MANUFACT_ID			0x01
++#define SC8886S_MANUFACT_ID			0x03
++#define SC8886_DEV_ID				0x66
++#define SC8886_MANUFACT_ID_MASK			GENMASK(7, 0)
++#define SC8886_DEV_ID_MASK			GENMASK(15, 8)
++
++/* SC8886 OTG Voltage Ranges */
++#define SC8886_OTG_VOLT_LOW_MAX_UV		19520000
++#define SC8886_OTG_VOLT_MAX_UV			20800000
++#define SC8886_OTG_VOLT_NUM_VOLT		2226
++
++/* SC8886S OTG Voltage Ranges */
++#define SC8886S_OTG_VOLT_LOW_MAX_UV		22720000
++#define SC8886S_OTG_VOLT_MAX_UV			24000000
++#define SC8886S_OTG_VOLT_NUM_VOLT		2626
++
+ enum bq257xx_type {
+ 	BQ25703A = 1,
+ 	BQ25792,
++	SC8886,
++	SC8886S,
+ };
+ 
+ struct bq257xx_device {
+-- 
+2.56.1
+

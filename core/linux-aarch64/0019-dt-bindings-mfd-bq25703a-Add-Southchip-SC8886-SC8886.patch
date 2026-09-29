@@ -1,0 +1,111 @@
+From 520099a59cf7cbe267e01e75441895862205a06a Mon Sep 17 00:00:00 2001
+From: Jun Yan <jerrysteve1101@gmail.com>
+Date: Thu, 22 Oct 2026 20:59:47 +0800
+Subject: [PATCH 19/31] dt-bindings: mfd: bq25703a: Add Southchip
+ SC8886/SC8886S
+
+The SC8886 and SC8886S share the TI BQ25703A register map. Add their
+southchip,sc8886 and southchip,sc8886s compatibles and document their
+OTG voltage ranges, 3.00-20.80 V and 3.00-24.00 V respectively, which
+are wider than the BQ25703A's, with separate const conditions so each
+part constrains its own properties.
+
+The generic maximum is raised to cover the wider SC8886S range. This
+does not affect the other devices: every supported compatible defines
+its own range explicitly in one of the conditions below.
+
+Link: https://www.southchip.com/next/tool-file/0b4d6e2e-4867-4dde-bba7-4eb980a4929f?filename=SC8886S_datasheet_v1.2.0_en.pdf
+Link: https://archive.org/details/sc-8886-s-datasheet-v-1.2.0-en/SC8886/
+Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
+---
+ .../devicetree/bindings/mfd/ti,bq25703a.yaml  | 58 ++++++++++++++++++-
+ 1 file changed, 56 insertions(+), 2 deletions(-)
+
+diff --git a/Documentation/devicetree/bindings/mfd/ti,bq25703a.yaml b/Documentation/devicetree/bindings/mfd/ti,bq25703a.yaml
+index 6d32d72e0f87..064f270bfa08 100644
+--- a/Documentation/devicetree/bindings/mfd/ti,bq25703a.yaml
++++ b/Documentation/devicetree/bindings/mfd/ti,bq25703a.yaml
+@@ -12,6 +12,8 @@ maintainers:
+ properties:
+   compatible:
+     enum:
++      - southchip,sc8886
++      - southchip,sc8886s
+       - ti,bq25703a
+       - ti,bq25792
+ 
+@@ -56,10 +58,10 @@ properties:
+             maximum: 6350000
+           regulator-min-microvolt:
+             minimum: 2800000
+-            maximum: 22000000
++            maximum: 24000000
+           regulator-max-microvolt:
+             minimum: 2800000
+-            maximum: 22000000
++            maximum: 24000000
+           enable-gpios:
+             description:
+               The BQ25703 may require both a register write and a GPIO
+@@ -74,6 +76,58 @@ properties:
+ 
+ allOf:
+   - $ref: /schemas/power/supply/power-supply.yaml#
++  - if:
++      properties:
++        compatible:
++          const: southchip,sc8886
++    then:
++      properties:
++        input-current-limit-microamp:
++          minimum: 50000
++          maximum: 6400000
++          default: 3300000
++        regulators:
++          properties:
++            vbus:
++              properties:
++                regulator-min-microamp:
++                  minimum: 0
++                  maximum: 6350000
++                regulator-max-microamp:
++                  minimum: 0
++                  maximum: 6350000
++                regulator-min-microvolt:
++                  minimum: 3000000
++                  maximum: 20800000
++                regulator-max-microvolt:
++                  minimum: 3000000
++                  maximum: 20800000
++  - if:
++      properties:
++        compatible:
++          const: southchip,sc8886s
++    then:
++      properties:
++        input-current-limit-microamp:
++          minimum: 50000
++          maximum: 6400000
++          default: 3300000
++        regulators:
++          properties:
++            vbus:
++              properties:
++                regulator-min-microamp:
++                  minimum: 0
++                  maximum: 6350000
++                regulator-max-microamp:
++                  minimum: 0
++                  maximum: 6350000
++                regulator-min-microvolt:
++                  minimum: 3000000
++                  maximum: 24000000
++                regulator-max-microvolt:
++                  minimum: 3000000
++                  maximum: 24000000
+   - if:
+       properties:
+         compatible:
+-- 
+2.56.1
+

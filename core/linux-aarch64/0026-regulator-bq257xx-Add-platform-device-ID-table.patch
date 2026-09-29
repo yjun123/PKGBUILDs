@@ -1,0 +1,43 @@
+From ae45c0691d3159436db2a826bc5090684c974d31 Mon Sep 17 00:00:00 2001
+From: Jun Yan <jerrysteve1101@gmail.com>
+Date: Thu, 22 Oct 2026 21:56:52 +0800
+Subject: [PATCH 26/32] regulator: bq257xx: Add platform device ID table
+
+The bq257xx MFD core registers the regulator sub-device as a platform
+device using MFD_CELL_NAME(), so udev reports a "platform:<name>"
+modalias. Add a platform_device_id table with MODULE_DEVICE_TABLE() so
+the driver is auto-loaded when the parent MFD device probes.
+
+Fixes: 981dd162b635 ("regulator: bq257xx: Add bq257xx boost regulator driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
+---
+ drivers/regulator/bq257xx-regulator.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/regulator/bq257xx-regulator.c b/drivers/regulator/bq257xx-regulator.c
+index f45c14970332..8a0477244789 100644
+--- a/drivers/regulator/bq257xx-regulator.c
++++ b/drivers/regulator/bq257xx-regulator.c
+@@ -372,11 +372,18 @@ static int bq257xx_regulator_probe(struct platform_device *pdev)
+ 	return 0;
+ }
+ 
++static const struct platform_device_id bq257xx_reg_id[] = {
++	{ .name = "bq257xx-regulator" },
++	{ }
++};
++MODULE_DEVICE_TABLE(platform, bq257xx_reg_id);
++
+ static struct platform_driver bq257xx_reg_driver = {
+ 	.driver = {
+ 		.name = "bq257xx-regulator",
+ 	},
+ 	.probe = bq257xx_regulator_probe,
++	.id_table = bq257xx_reg_id,
+ };
+ 
+ module_platform_driver(bq257xx_reg_driver);
+-- 
+2.56.1
+

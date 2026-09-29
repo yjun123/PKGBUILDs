@@ -1,0 +1,65 @@
+From b7187f9756781cc06489f24cb3db26e28f919d60 Mon Sep 17 00:00:00 2001
+From: Jun Yan <jerrysteve1101@gmail.com>
+Date: Fri, 23 Oct 2026 00:00:34 +0800
+Subject: [PATCH 28/32] mfd: bq257xx: Register fuel gauge cell
+
+Register the fuel gauge as a third MFD cell of the BQ25703A and SC8886S
+devices so it shares the parent regmap. The BQ25792 uses a different ADC
+register layout, so the cell is not added for it.
+
+Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
+---
+ drivers/mfd/bq257xx.c | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/mfd/bq257xx.c b/drivers/mfd/bq257xx.c
+index 91657a519202..6085a636d531 100644
+--- a/drivers/mfd/bq257xx.c
++++ b/drivers/mfd/bq257xx.c
+@@ -83,7 +83,13 @@ static const struct regmap_config bq25792_regmap_config = {
+ 	.volatile_table = &bq25792_volatile_regs,
+ };
+ 
+-static const struct mfd_cell cells[] = {
++static const struct mfd_cell bq25703_cells[] = {
++	MFD_CELL_NAME("bq257xx-regulator"),
++	MFD_CELL_NAME("bq257xx-charger"),
++	MFD_CELL_NAME("bq257xx-fuel-gauge"),
++};
++
++static const struct mfd_cell bq25792_cells[] = {
+ 	MFD_CELL_NAME("bq257xx-regulator"),
+ 	MFD_CELL_NAME("bq257xx-charger"),
+ };
+@@ -132,8 +138,9 @@ static int bq257xx_check_dev_id(struct bq257xx_device *ddata)
+ static int bq257xx_probe(struct i2c_client *client)
+ {
+ 	const struct regmap_config *rcfg;
++	const struct mfd_cell *cells;
+ 	struct bq257xx_device *ddata;
+-	int ret;
++	int n_cells, ret;
+ 
+ 	ddata = devm_kzalloc(&client->dev, sizeof(*ddata), GFP_KERNEL);
+ 	if (!ddata)
+@@ -167,8 +174,16 @@ static int bq257xx_probe(struct i2c_client *client)
+ 	if (ret)
+ 		return ret;
+ 
++	if (ddata->type == BQ25792) {
++		cells = bq25792_cells;
++		n_cells = ARRAY_SIZE(bq25792_cells);
++	} else {
++		cells = bq25703_cells;
++		n_cells = ARRAY_SIZE(bq25703_cells);
++	}
++
+ 	ret = devm_mfd_add_devices(&client->dev, PLATFORM_DEVID_AUTO,
+-				   cells, ARRAY_SIZE(cells), NULL, 0, NULL);
++				   cells, n_cells, NULL, 0, NULL);
+ 	if (ret)
+ 		return dev_err_probe(&client->dev, ret,
+ 				     "Failed to register child devices\n");
+-- 
+2.56.1
+

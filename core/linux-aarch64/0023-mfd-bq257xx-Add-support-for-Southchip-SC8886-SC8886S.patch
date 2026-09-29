@@ -1,0 +1,120 @@
+From 2005739fc019cc9a41c3625df27aa761cc5f3787 Mon Sep 17 00:00:00 2001
+From: Jun Yan <jerrysteve1101@gmail.com>
+Date: Thu, 22 Oct 2026 21:21:06 +0800
+Subject: [PATCH 23/31] mfd: bq257xx: Add support for Southchip SC8886/SC8886S
+
+The SC8886 and SC8886S are register-compatible with the TI BQ25703A, so
+they reuse the bq25703 regmap configuration. Add them to the I2C and OF
+match tables.
+
+The charger and regulator drivers select their register layout from the
+compatible string, so a mismatch between the compatible and the hardware
+would program the wrong registers. Verify at probe that the ID register
+holds the manufacturer ID of the selected part (0x01 for the SC8886,
+0x03 for the SC8886S) and the shared device ID 0x66, failing probe
+otherwise.
+
+Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
+---
+ drivers/mfd/bq257xx.c | 52 +++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+
+diff --git a/drivers/mfd/bq257xx.c b/drivers/mfd/bq257xx.c
+index 01f5fc97f538..91657a519202 100644
+--- a/drivers/mfd/bq257xx.c
++++ b/drivers/mfd/bq257xx.c
+@@ -4,6 +4,7 @@
+  * Copyright (C) 2025 Chris Morgan <macromorgan@hotmail.com>
+  */
+ 
++#include <linux/bitfield.h>
+ #include <linux/device.h>
+ #include <linux/i2c.h>
+ #include <linux/mfd/bq257xx.h>
+@@ -87,6 +88,47 @@ static const struct mfd_cell cells[] = {
+ 	MFD_CELL_NAME("bq257xx-charger"),
+ };
+ 
++/*
++ * Verify the device ID matches the type selected by the compatible string.
++ * Only the SC8886 family is checked; the TI parts are not.
++ */
++static int bq257xx_check_dev_id(struct bq257xx_device *ddata)
++{
++	struct device *dev = &ddata->client->dev;
++	unsigned int expected, manufact_id, dev_id, id;
++	int ret;
++
++	switch (ddata->type) {
++	case SC8886:
++		expected = SC8886_MANUFACT_ID;
++		break;
++	case SC8886S:
++		expected = SC8886S_MANUFACT_ID;
++		break;
++	default:
++		return 0;
++	}
++
++	ret = regmap_read(ddata->regmap, BQ25703_MANUFACT_DEV_ID, &id);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to read device ID\n");
++
++	manufact_id = FIELD_GET(SC8886_MANUFACT_ID_MASK, id);
++	dev_id = FIELD_GET(SC8886_DEV_ID_MASK, id);
++
++	if (manufact_id != expected)
++		return dev_err_probe(dev, -ENODEV,
++				     "Unexpected manufacturer ID 0x%02x (expected 0x%02x)\n",
++				     manufact_id, expected);
++
++	if (dev_id != SC8886_DEV_ID)
++		return dev_err_probe(dev, -ENODEV,
++				     "Unexpected device ID 0x%02x (expected 0x%02x)\n",
++				     dev_id, SC8886_DEV_ID);
++
++	return 0;
++}
++
+ static int bq257xx_probe(struct i2c_client *client)
+ {
+ 	const struct regmap_config *rcfg;
+@@ -102,6 +144,8 @@ static int bq257xx_probe(struct i2c_client *client)
+ 
+ 	switch (ddata->type) {
+ 	case BQ25703A:
++	case SC8886:
++	case SC8886S:
+ 		rcfg = &bq25703_regmap_config;
+ 		break;
+ 	case BQ25792:
+@@ -119,6 +163,10 @@ static int bq257xx_probe(struct i2c_client *client)
+ 
+ 	i2c_set_clientdata(client, ddata);
+ 
++	ret = bq257xx_check_dev_id(ddata);
++	if (ret)
++		return ret;
++
+ 	ret = devm_mfd_add_devices(&client->dev, PLATFORM_DEVID_AUTO,
+ 				   cells, ARRAY_SIZE(cells), NULL, 0, NULL);
+ 	if (ret)
+@@ -131,11 +179,15 @@ static int bq257xx_probe(struct i2c_client *client)
+ static const struct i2c_device_id bq257xx_i2c_ids[] = {
+ 	{ "bq25703a", BQ25703A },
+ 	{ "bq25792", BQ25792 },
++	{ "sc8886", SC8886 },
++	{ "sc8886s", SC8886S },
+ 	{}
+ };
+ MODULE_DEVICE_TABLE(i2c, bq257xx_i2c_ids);
+ 
+ static const struct of_device_id bq257xx_of_match[] = {
++	{ .compatible = "southchip,sc8886", .data = (void *)SC8886 },
++	{ .compatible = "southchip,sc8886s", .data = (void *)SC8886S },
+ 	{ .compatible = "ti,bq25703a", .data = (void *)BQ25703A },
+ 	{ .compatible = "ti,bq25792", .data = (void *)BQ25792 },
+ 	{}
+-- 
+2.56.1
+
