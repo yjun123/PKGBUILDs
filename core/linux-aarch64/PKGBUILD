@@ -56,6 +56,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v7.x/${_srcname}.tar.xz"
 	'0031-dt-bindings-mfd-bq25703a-Document-the-DC-input-mode.patch'
 	'0032-arm64-dts-rockchip-rk3568-sunniwell-z96a-pd-add-batt.patch'
         'config'
+        'sunniwell-z96a-config'
         'generate_chromebook_its.sh'
         'kernel.keyblock'
         'kernel_data_key.vbprivk'
@@ -101,6 +102,7 @@ md5sums=('b38587333374ecce1141b9b5886c4fcf'
          '9ccc022ae24c43dc44d59d5ce4effd80'
          '59a33cb06ad5268615ac724ec8c229c6'
          'b123c5fc20f047459c27f48be580ad8b'
+         '2689b6c1c487872e7e4d156374cb871f'
          '7c97cf141750ad810235b1ad06eb9f75'
          '61c5ff73c136ed07a7aadbf58db3d96a'
          '584777ae88bce2c5659960151b64c7d8'
@@ -161,6 +163,7 @@ prepare() {
   patch -Np1 -i ../0032-arm64-dts-rockchip-rk3568-sunniwell-z96a-pd-add-batt.patch
 
   cat "${srcdir}/config" > ./.config
+  ./scripts/kconfig/merge_config.sh -m .config ${srcdir}/sunniwell-z96a-config
 }
 
 build() {
